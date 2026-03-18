@@ -1,0 +1,28 @@
+{
+  "text": ":rotating_light: *{severity}* | Pipeline: `{pipeline}`",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "{severity}: {pipeline}"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        { "type": "mrkdwn", "text": "*Root cause:*\n{root_cause}" },
+        { "type": "mrkdwn", "text": "*Outcome:*\n{outcome}" },
+        { "type": "mrkdwn", "text": "*Data lag:*\n{data_lag}" },
+        { "type": "mrkdwn", "text": "*Runbook used:*\n{runbook}" }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Timeline:* {detected_at} → {resolved_at}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Anomaly detection thresholds per pipeline.
+# Update these as your pipelines evolve.
+
+pipelines:
+  orders_daily:
+    baseline_runtime_minutes: 45
+    sla_minutes: 120
+    row_count_lower_bound: 10000
+    row_count_upper_bound: 500000
+    business_calendar_exceptions:
+      - description: "Month-end spike — row counts up to 3x normal"
+        day_of_month: [28, 29, 30, 31, 1]
+
+  users_daily:
+    baseline_runtime_minutes: 30
+    sla_minutes: 90
+    row_count_lower_bound: 5000
+    row_count_upper_bound: 200000
+    known_late_days:
+      - description: "Monday runs 2-4h late due to weekend backfill — do not page"
+        weekday: 0  # Monday
+
+  revenue_hourly:
+    baseline_runtime_minutes: 8
+    sla_minutes: 55
+    row_count_lower_bound: 100
+    row_count_upper_bound: 50000

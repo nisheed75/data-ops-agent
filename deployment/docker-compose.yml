@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  data-ops-agent:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    restart: unless-stopped
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AIRFLOW_URL: ${AIRFLOW_URL:-http://airflow:8080}
+      AIRFLOW_BASIC_AUTH: ${AIRFLOW_BASIC_AUTH}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL}
+      SLACK_WEBHOOK_TOKEN: ${SLACK_WEBHOOK_TOKEN}
+      ALERT_EMAIL: ${ALERT_EMAIL}
+      DATABASE_URL: ${DATABASE_URL}
+      POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-60}
+    volumes:
+      - ../logs:/app/logs
+      - ../config:/app/config:ro
+    ports:
+      - "8090:8090"
+
+  anomaly-monitor:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    restart: unless-stopped
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      DATABASE_URL: ${DATABASE_URL}
+      ANOMALY_CHECK_INTERVAL_SECONDS: ${ANOMALY_CHECK_INTERVAL_SECONDS:-900}
+    command: ["python", "src/anomaly_scheduler.py"]
+    volumes:
+      - ../logs:/app/logs
+    env_file:
+      - ../.env

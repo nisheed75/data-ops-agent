@@ -1,0 +1,28 @@
+# Pipeline configuration
+# Add your pipelines here to enable monitoring.
+
+pipelines:
+  orders_daily:
+    enabled: true
+    sla_minutes: 120
+    owner: data-platform-team
+    slack_channel: "#orders-alerts"
+
+  users_daily:
+    enabled: true
+    sla_minutes: 90
+    owner: data-platform-team
+    slack_channel: "#users-alerts"
+
+  revenue_hourly:
+    enabled: true
+    sla_minutes: 55
+    owner: data-platform-team
+    slack_channel: "#revenue-alerts"
+
+# Skill settings
+skills:
+  skills_dir: .agents/skills
+  coordinator_model: claude-opus-4-5
+  execution_model: claude-opus-4-5
+  max_tokens_per_skill: 2048
